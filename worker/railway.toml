@@ -1,0 +1,11 @@
+# Railway service config for the ShipDeploy worker.
+# Deploy with the service Root Directory set to `worker`.
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 300
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
