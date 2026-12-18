@@ -1,0 +1,16 @@
+# Local development: run the deploy worker only.
+# The agent runs separately (python agent/agent.py) so it can use the
+# Agentverse mailbox. See docs/AGENTVERSE_SETUP.md for production layout.
+services:
+  worker:
+    build: ./worker
+    ports:
+      - "8000:8000"
+    environment:
+      PUBLIC_BASE_URL: http://localhost:8000
+      # WORKER_API_KEY: set-the-same-value-as-in-.env
+    volumes:
+      - shipdeploy-data:/data
+
+volumes:
+  shipdeploy-data:
