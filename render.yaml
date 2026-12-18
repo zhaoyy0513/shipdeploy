@@ -1,0 +1,13 @@
+# Render Blueprint fallback for the ShipDeploy worker (free web service).
+# Use only if Railway's trial network restrictions block outbound clones.
+services:
+  - type: web
+    name: shipdeploy-worker
+    runtime: docker
+    rootDir: worker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: WORKER_API_KEY
+        generateValue: true
