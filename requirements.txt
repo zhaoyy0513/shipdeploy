@@ -1,0 +1,10 @@
+# Combined dependencies for local development and tests.
+# In production, install agent/requirements.txt where the agent runs and
+# worker/requirements.txt where the worker runs.
+uagents==0.25.5
+openai
+python-dotenv
+httpx
+fastapi
+uvicorn[standard]
+pytest
