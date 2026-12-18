@@ -1,2 +1,12 @@
 .env
+.shipdeploy-local.json
+cloudflared
+cloudflared.exe
+.venv/
 __pycache__/
+*.pyc
+worker/data/
+data/
+node_modules/
+.DS_Store
+.pytest_cache/
